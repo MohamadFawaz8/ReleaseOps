@@ -1,0 +1,24 @@
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Local credentials
+.secrets/
+.backups/
+
+# Python environment and generated files
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.ruff_cache/
+# Local files and database exports
+.local/
+backups/
+*.dump
+*.sql.gz
+*.pem
+*.key
+node_modules/
