@@ -38,8 +38,7 @@ are outside the current scope.
 
 Use an Ubuntu/WSL terminal in this repository. Docker Desktop must be running with
 WSL integration enabled for that Ubuntu distribution. `docker version` must show
-both Client and Server. See [complete setup](docs/DEPLOYMENT.md) for downloads and
-the optional Jenkins preview and monitoring services.
+both Client and Server.
 
 ```bash
 bash scripts/local-secrets.sh       # Once: creates ignored local credentials
@@ -51,6 +50,16 @@ docker compose exec -T -e BASE_URL=http://web:8080 api python - < scripts/smoke.
 Open [ReleaseOps](http://127.0.0.1:8080). Submit an order and watch it change from
 queued to completed. Stop with `docker compose down`; named database volumes are
 retained. **`down --volumes` deletes this deployment's stored data.**
+
+To start the optional monitoring services, run
+`docker compose --profile monitoring up -d`. Prometheus, Grafana and
+Alertmanager are available on localhost ports 9090, 3000 and 9093.
+
+To start local Jenkins, run `bash scripts/jenkins-setup.sh`, read the generated
+password with `cat .secrets/jenkins-admin-password`, and sign in at
+[localhost:8081](http://127.0.0.1:8081) as `releaseops`. Run the
+`releaseops-ci` job with `DEPLOY_PREVIEW=true` to deploy and verify the
+separate preview at [localhost:8083](http://127.0.0.1:8083).
 
 ## Development and verification
 
@@ -76,13 +85,6 @@ check adds a synthetic order to the main deployment and restores stopped service
 | `GET /api/orders` | Recent orders; bounded `limit` |
 | `GET /api/orders/{id}` | Order status; 404 for unknown UUID |
 | API `GET /metrics` | Prometheus metrics, internal container port 8000 |
-
-## Documentation
-
-- [Architecture and design decisions](docs/ARCHITECTURE.md)
-- [Installation, configuration and deployment](docs/DEPLOYMENT.md)
-- [Operations, recovery and release runbooks](docs/OPERATIONS.md)
-- [Validation evidence and current limits](docs/VERIFICATION.md)
 
 Keep credentials, local environment files, and database dumps out of version
 control. Review checks before releasing and confirm the deployed application can
